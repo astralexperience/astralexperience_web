@@ -141,12 +141,5 @@
     }
   }
 
-  /* ---------- Meta Pixel (mismo ID que la web anterior), en segundo plano ---------- */
-  const PIXEL_ID = '363467251248997';
-  const loadPixel = () => {
-    if (window.fbq) return;
-    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', PIXEL_ID); fbq('track', 'PageView');
-  };
-  addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(loadPixel, { timeout: 4000 }) : setTimeout(loadPixel, 2500)));
+  /* Meta Pixel y eventos: assets/js/medicion.js (solo con consentimiento) */
 })();

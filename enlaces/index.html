@@ -170,30 +170,14 @@
 
     <a class="btn" href="mailto:management.astralexperience@gmail.com" data-track="contratacion" style="margin-top:6px">Contratación y prensa<span class="go">✉</span></a>
 
-    <p class="foot">© <span data-year>2026</span> ASTRAL EXPERIENCE · ART GATES RECORDS</p>
+    <p class="foot">© <span data-year>2026</span> ASTRAL EXPERIENCE · ART GATES RECORDS · <a href="#" data-cookies style="color:inherit">COOKIES</a></p>
   </main>
 
   <script>
     document.querySelectorAll('[data-yt]').forEach(a => a.style.backgroundImage = `url("https://i.ytimg.com/vi/${a.dataset.yt}/mqdefault.jpg")`);
     document.querySelector('[data-year]').textContent = new Date().getFullYear();
-    // Meta Pixel (mismo ID que la web) + clics en cada enlace como evento "Enlace"
-    addEventListener('load', () => setTimeout(() => {
-      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init','363467251248997'); fbq('track','PageView');
-      fbq('trackCustom','VisitaEnlaces',{ origen: ORIGEN, dispositivo: DISPOSITIVO });
-    }, 300));
-    // Origen de la visita: ?utm_source=… si viene en el enlace; si no, la app desde la que se abre (navegador interno) o la web de procedencia
-    const ORIGEN = (() => {
-      const q = new URLSearchParams(location.search).get('utm_source'); if (q) return q.toLowerCase();
-      const ua = navigator.userAgent;
-      if (/Instagram/i.test(ua)) return 'instagram';
-      if (/FBAN|FBAV|FB_IAB/i.test(ua)) return 'facebook';
-      if (/musical_ly|TikTok|BytedanceWebview/i.test(ua)) return 'tiktok';
-      if (/Threads|Barcelona/i.test(ua)) return 'threads';
-      try { const h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./,'') : ''; return h || 'directo'; } catch (e) { return 'directo'; }
-    })();
-    const DISPOSITIVO = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'movil' : 'ordenador';
-    document.addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a && window.fbq) fbq('trackCustom', 'Enlace', { destino: a.dataset.track, origen: ORIGEN }); });
+    // Meta Pixel, aviso de cookies y eventos: /assets/js/medicion.js
   </script>
+  <script src="/assets/js/medicion.js?v=2" defer></script>
 </body>
 </html>
